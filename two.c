@@ -36,6 +36,11 @@ int main(void)
             case '0':
                 return 0;
 
+            case '1':
+                printf("Текущее время: День %d, %d:00\n",
+                       current_day, current_hour);
+                break;
+
             default:
                 printf("Неизвестная команда: '%c'\n", command);
                 break;
