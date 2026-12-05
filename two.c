@@ -41,6 +41,23 @@ int main(void)
                        current_day, current_hour);
                 break;
 
+            case '2':
+            {
+                int count_of_hours;
+                printf("Сколько времени вы хотите проработать: ");
+                if (scanf("%d", &count_of_hours) != 1 || count_of_hours < 0)
+                {
+                    printf("Некорректное количество часов\n");
+                    clear_stdin();
+                    break;
+                }
+
+                current_hour += count_of_hours;
+                current_day  += current_hour / HOURS_PER_DAY;
+                current_hour  = current_hour % HOURS_PER_DAY;
+                break;
+            }
+
             default:
                 printf("Неизвестная команда: '%c'\n", command);
                 break;
