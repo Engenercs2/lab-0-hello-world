@@ -364,6 +364,78 @@ void decipher_old_records(void) {
     }
 }
 
+void free_floor(char **map, char **traps, int h) {
+    for (int i = 0; i < h; i++) {
+        free(map[i]);
+        free(traps[i]);
+    }
+    free(map);
+    free(traps);
+}
+
+void generate_floor(int depth, bool has_up_stair, char ***map, char ***traps, int *w, int *h, int *hx, int *hy, int *ux, int *uy, int *dx, int *dy) {
+    *w = rand() % (MAX_MAP_SIZE - MIN_MAP_SIZE + 1) + MIN_MAP_SIZE;
+    *h = rand() % (MAX_MAP_SIZE - MIN_MAP_SIZE + 1) + MIN_MAP_SIZE;
+    
+    *map = malloc(*h * sizeof(char*));
+    *traps = malloc(*h * sizeof(char*));
+    
+    for (int i = 0; i < *h; i++) {
+        (*map)[i] = malloc(*w * sizeof(char));
+        (*traps)[i] = malloc(*w * sizeof(char));
+        for (int j = 0; j < *w; j++) {
+            if (i == 0 || i == *h - 1 || j == 0 || j == *w - 1) {
+                (*map)[i][j] = '#';
+                (*traps)[i][j] = '#';
+            } else {
+                int r = rand() % 100;
+                if (r < 15) (*map)[i][j] = 'T';
+                else if (r < 30) (*map)[i][j] = 'R';
+                else (*map)[i][j] = '.';
+                
+                (*traps)[i][j] = ((*map)[i][j] == '.' && (rand() % 100 < 8)) ? 't' : '.';
+            }
+        }
+    }
+
+    do {
+        *hx = rand() % (*w - 2) + 1;
+        *hy = rand() % (*h - 2) + 1;
+    } while ((*map)[*hy][*hx] != '.');
+
+    do {
+        *dx = rand() % (*w - 2) + 1;
+        *dy = rand() % (*h - 2) + 1;
+    } while ((*map)[*dy][*dx] != '.' || (*dx == *hx && *dy == *hy));
+    
+    (*map)[*dy][*dx] = 'D';
+
+    if (has_up_stair) {
+        int placed = 0;
+        int dirs[4][2] = {{0,1},{1,0},{0,-1},{-1,0}};
+        for (int k = 0; k < 4; k++) {
+            int nx = *hx + dirs[k][0];
+            int ny = *hy + dirs[k][1];
+            if ((*map)[ny][nx] == '.') {
+                (*map)[ny][nx] = 'U';
+                *ux = nx; 
+                *uy = ny;
+                placed = 1; 
+                break;
+            }
+        }
+        if (!placed) {
+            int nx = *hx + 1; 
+            if (nx >= *w - 1) nx = *hx - 1;
+            (*map)[*hy][nx] = 'U';
+            *ux = nx; 
+            *uy = *hy;
+        }
+    } else {
+        *ux = -1; 
+        *uy = -1;
+    }
+}
 
 
 void start(void){
