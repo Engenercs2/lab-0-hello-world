@@ -1,0 +1,47 @@
+#include <stdio.h>
+#include <stdbool.h>
+#include <windows.h>
+
+#define INVENTORY_SIZE   10
+#define HOURS_PER_DAY    24
+#define INITIAL_DAY      1
+#define INITIAL_HOUR     8
+
+static void clear_stdin(void)
+{
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF)
+        ;
+}
+
+int main(void)
+{
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+
+    int current_day  = INITIAL_DAY;
+    int current_hour = INITIAL_HOUR;
+    int inventory[INVENTORY_SIZE] = {0};
+
+    do
+    {
+        char command;
+        printf("Команда: ");
+        
+        if (scanf(" %c", &command) != 1)
+            break;
+
+        switch (command)
+        {
+            case '0':
+                return 0;
+
+            default:
+                printf("Неизвестная команда: '%c'\n", command);
+                break;
+        }
+    }
+    while (true);
+
+    return 0;
+}
