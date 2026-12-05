@@ -81,6 +81,7 @@ void place_item_in_the_slot(int *inventory){
     int id;
 
     printf("Индекс: ");
+    
     if (scanf("%d", &index) != 1 || index < 0 || index >= INVENTORY_SIZE) {
         printf("Индекс должен быть от 0 до %d!\n", INVENTORY_SIZE - 1);
         clear_stdin();
