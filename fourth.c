@@ -454,7 +454,98 @@ void print_floor(char **map, int w, int h, int hx, int hy) {
     }
 }
 
+void adventure(void) {
+    char **map = NULL, **traps = NULL;
+    int w = 0, h = 0, hx = 0, hy = 0, ux = -1, uy = -1, dx = 0, dy = 0;
+    int depth = 1;
+    bool has_up = true;
+    
+    srand((unsigned int)time(NULL));
+    generate_floor(depth, has_up, &map, &traps, &w, &h, &hx, &hy, &ux, &uy, &dx, &dy);
 
+    while (true) {
+        clear_screen();
+        printf("Этаж: %d\n", depth);
+        print_floor(map, w, h, hx, hy);
+        printf("W - вверх, A - влево, S - вниз, D - вправо, Q - выйти\n");
+        printf("Команда: ");
+        
+        char cmd[10];
+        if (scanf("%9s", cmd) != 1) break;
+        char c = (char)tolower((unsigned char)cmd[0]);
+        
+        if (c == 'q') {
+            if (hx == ux && hy == uy) {
+                printf("Вы выбрались из подземелья!\n");
+                free_floor(map, traps, h);
+                printf("Нажмите Enter для продолжения...");
+                clear_stdin();
+                getchar();
+                break;
+            } else if (ux == -1) {
+                printf("Вы на дне! Лестницы наверх нет.\n");
+            } else {
+                printf("Выход только на лестнице вверх (U)!\n");
+            }
+            printf("Нажмите Enter для продолжения...");
+            clear_stdin();
+            getchar();
+            continue;
+        }
+
+        int nx = hx, ny = hy;
+        if (c == 'w') ny--;
+        else if (c == 's') ny++;
+        else if (c == 'a') nx--;
+        else if (c == 'd') nx++;
+        else continue;
+
+        if (map[ny][nx] == '#' || map[ny][nx] == 'T' || map[ny][nx] == 'R') {
+            printf("Путь заблокирован!\n");
+            printf("Нажмите Enter для продолжения...");
+            clear_stdin();
+            getchar();
+            continue;
+        }
+
+        hx = nx; 
+        hy = ny;
+
+        if (map[hy][hx] == 'D') {
+            printf("Вы спускаетесь ниже...\n");
+            free_floor(map, traps, h);
+            depth++;
+            has_up = true;
+            generate_floor(depth, has_up, &map, &traps, &w, &h, &hx, &hy, &ux, &uy, &dx, &dy);
+            printf("Нажмите Enter для продолжения...");
+            clear_stdin();
+            getchar();
+        } else if (traps[hy][hx] == 't') {
+            traps[hy][hx] = ',';
+            map[hy][hx] = ',';
+            printf("Осторожно, скрипучий пол!\n");
+            printf("Нажмите Enter для продолжения...");
+            clear_stdin();
+            getchar();
+        } else if (traps[hy][hx] == ',') {
+            if (rand() % 2 == 0) {
+                printf("Пол скрипит!\n");
+                printf("Нажмите Enter для продолжения...");
+                clear_stdin();
+                getchar();
+            } else {
+                printf("Пол с треском проломился! Вы падаете...\n");
+                free_floor(map, traps, h);
+                depth++;
+                has_up = false;
+                generate_floor(depth, has_up, &map, &traps, &w, &h, &hx, &hy, &ux, &uy, &dx, &dy);
+                printf("Нажмите Enter для продолжения...");
+                clear_stdin();
+                getchar();
+            }
+        }
+    }
+}
 
 void start(void){
     int current_day  = INITIAL_DAY;
