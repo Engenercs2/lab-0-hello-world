@@ -81,7 +81,6 @@ void place_item_in_the_slot(int *inventory){
     int id;
 
     printf("Индекс: ");
-    
     if (scanf("%d", &index) != 1 || index < 0 || index >= INVENTORY_SIZE) {
         printf("Индекс должен быть от 0 до %d!\n", INVENTORY_SIZE - 1);
         clear_stdin();
@@ -437,6 +436,24 @@ void generate_floor(int depth, bool has_up_stair, char ***map, char ***traps, in
         *uy = -1;
     }
 }
+
+void print_floor(char **map, int w, int h, int hx, int hy) {
+    int radius = 4;
+    for (int i = 0; i < h; i++) {
+        for (int j = 0; j < w; j++) {
+            int dx = j - hx;
+            int dy = i - hy;
+            if (dx*dx + dy*dy <= radius*radius) {
+                if (i == hy && j == hx) printf("@");
+                else printf("%c", map[i][j]);
+            } else {
+                printf("?");
+            }
+        }
+        printf("\n");
+    }
+}
+
 
 
 void start(void){
