@@ -58,6 +58,11 @@ int main(void)
                 break;
             }
 
+            case '3':
+                for (int i = 0; i < INVENTORY_SIZE; i++)
+                    printf("Слот %d: %d\n", i + 1, inventory[i]);
+                break;
+
             default:
                 printf("Неизвестная команда: '%c'\n", command);
                 break;
