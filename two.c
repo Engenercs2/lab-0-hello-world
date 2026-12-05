@@ -63,6 +63,32 @@ int main(void)
                     printf("Слот %d: %d\n", i + 1, inventory[i]);
                 break;
 
+            case '4':
+            {
+                int index;
+                printf("Индекс: ");
+                if (scanf("%d", &index) != 1
+                    || index < 0 || index >= INVENTORY_SIZE)
+                {
+                    printf("Индекс должен быть от 0 до %d!\n",
+                           INVENTORY_SIZE - 1);
+                    clear_stdin();
+                    break;
+                }
+
+                int id;
+                printf("ID: ");
+                if (scanf("%d", &id) != 1)
+                {
+                    printf("Ошибка ввода\n");
+                    clear_stdin();
+                    break;
+                }
+
+                inventory[index] = id;
+                break;
+            }
+
             default:
                 printf("Неизвестная команда: '%c'\n", command);
                 break;
