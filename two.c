@@ -89,6 +89,23 @@ int main(void)
                 break;
             }
 
+            case '5':
+            {
+                int index;
+                printf("Индекс: ");
+                if (scanf("%d", &index) != 1
+                    || index < 0 || index >= INVENTORY_SIZE)
+                {
+                    printf("Индекс должен быть от 0 до %d!\n",
+                           INVENTORY_SIZE - 1);
+                    clear_stdin();
+                    break;
+                }
+
+                inventory[index] = 0;
+                break;
+            }
+
             default:
                 printf("Неизвестная команда: '%c'\n", command);
                 break;
